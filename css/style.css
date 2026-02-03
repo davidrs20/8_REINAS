@@ -1,0 +1,161 @@
+#tablero {
+  border-collapse: collapse;
+  margin: 20px auto;
+  border: 3px solid black;
+}
+
+#tablero td {
+  width: 60px;
+  height: 60px;
+  border: 1px solid black;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+:root {
+  --color-celda1: #ffffff;
+  --color-celda2: #000000;
+}
+
+/* Pintar ajedrez */
+#tablero tr:nth-child(odd) td:nth-child(odd),
+#tablero tr:nth-child(even) td:nth-child(even) {
+  background: var(--color-celda1);
+}
+
+#tablero tr:nth-child(odd) td:nth-child(even),
+#tablero tr:nth-child(even) td:nth-child(odd) {
+  background: var(--color-celda2);
+}
+
+/* Celda bloqueada (atacada) */
+.bloqueada {
+  background-color: rgba(194, 22, 22, 0.993) !important;
+  cursor: not-allowed;
+}
+
+/* Celda resaltada al pasar el ratón */
+.resaltada {
+  background-color: rgba(240, 28, 28, 0.35) !important;
+}
+
+/* ===== ESTILO GENERAL DE LA PÁGINA ===== */
+body{
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+  text-align: center;
+}
+
+h1{
+  margin-top: 25px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #111827;
+}
+
+/* Contenedor de controles */
+.controls{
+  width: min(650px, 92%);
+  margin: 20px auto;
+  padding: 16px 18px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Select */
+.controls select{
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+}
+.controls select:focus{
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+/* Inputs color */
+.controls input[type="color"]{
+  width: 60px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+}
+
+/* Botón reiniciar */
+#Reiniciar{
+  margin-top: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ef4444;
+  color: white;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+#Reiniciar:hover{
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+#Reiniciar:active{
+  transform: translateY(0);
+}
+
+/* Soluciones */
+.solutions{
+  width: min(650px, 92%);
+  margin: 15px auto 30px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Botones de soluciones */
+.solBtn{
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.solBtn:hover{
+  background: #111827;
+  color: white;
+  transform: translateY(-2px);
+}
+.solBtn:active{
+  transform: translateY(0);
+}
+
+/* Responsive (móvil) */
+@media (max-width: 520px){
+  #tablero td{
+    width: 40px;
+    height: 40px;
+    font-size: 28px;
+  }
+  h1{
+    font-size: 1.7rem;
+  }
+}
